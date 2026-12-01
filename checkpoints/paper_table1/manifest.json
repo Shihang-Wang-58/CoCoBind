@@ -1,0 +1,126 @@
+{
+  "source_public_commit": "6571aa7ab279c7ff7323338f82764f1a5d44cd47",
+  "role": "Original Table 1 CoCoBind weights (consistency weight 0.10)",
+  "files": [
+    {
+      "path": "checkpoints/paper_table1/unseen_pair/fold0/best.pt",
+      "bytes": 8152482,
+      "sha256": "d1a2bf9a9582e508b2636aa34ce0e319ec2358c40af8eaeaccbd9b7cae2e28e4",
+      "selected_epoch": 15
+    },
+    {
+      "path": "checkpoints/paper_table1/unseen_pair/fold1/best.pt",
+      "bytes": 8152482,
+      "sha256": "c0e9fca92aa156a74637e593dc09b72f07f41d783bbcec8f53cb226a5a72462a",
+      "selected_epoch": 77
+    },
+    {
+      "path": "checkpoints/paper_table1/unseen_pair/fold2/best.pt",
+      "bytes": 8152482,
+      "sha256": "8f323efc706f7e0f44ed6804ec8048572c8d001ed9fff7af75501fa37829b870",
+      "selected_epoch": 122
+    },
+    {
+      "path": "checkpoints/paper_table1/unseen_pair/fold3/best.pt",
+      "bytes": 8152482,
+      "sha256": "bf4268f8ff7d2783c236fa6c6b1d38f5c23156eee9434f4408da9725c9eb55ca",
+      "selected_epoch": 38
+    },
+    {
+      "path": "checkpoints/paper_table1/unseen_pair/fold4/best.pt",
+      "bytes": 8152482,
+      "sha256": "924b869ff56a30417b6f28ae5822cfc891f77d46dbd565cc92dfa4a690e6336e",
+      "selected_epoch": 28
+    },
+    {
+      "path": "checkpoints/paper_table1/unseen_rna/fold0/best.pt",
+      "bytes": 8152482,
+      "sha256": "28c7b5cc141a81db80c677e699b3fe757f1b306a1efbc55a675ee8d586bf0c2c",
+      "selected_epoch": 49
+    },
+    {
+      "path": "checkpoints/paper_table1/unseen_rna/fold1/best.pt",
+      "bytes": 8152482,
+      "sha256": "e435909e347d18252cd29879c240f2edb55e1bd3a3685f007c104746022818f9",
+      "selected_epoch": 77
+    },
+    {
+      "path": "checkpoints/paper_table1/unseen_rna/fold2/best.pt",
+      "bytes": 8152482,
+      "sha256": "db21c2ca806154827366f2ff23314a9c56eb2eb889444039c37c66f3d33185f9",
+      "selected_epoch": 55
+    },
+    {
+      "path": "checkpoints/paper_table1/unseen_rna/fold3/best.pt",
+      "bytes": 8152482,
+      "sha256": "5b4664e6a0e613c073883acf406394c43e157c4238d3633949bcfa54508749f0",
+      "selected_epoch": 60
+    },
+    {
+      "path": "checkpoints/paper_table1/unseen_rna/fold4/best.pt",
+      "bytes": 8152482,
+      "sha256": "f96ae00ec15af6f4d31994ec8f3866b4329436aadda32edfb84c681fb6c80154",
+      "selected_epoch": 61
+    },
+    {
+      "path": "checkpoints/paper_table1/unseen_compound/fold0/best.pt",
+      "bytes": 8152482,
+      "sha256": "54aeb30c8ee742d748389c2a4ce8b3cd63a7045ccc9ce3d404c33d66fc51d7e5",
+      "selected_epoch": 19
+    },
+    {
+      "path": "checkpoints/paper_table1/unseen_compound/fold1/best.pt",
+      "bytes": 8152482,
+      "sha256": "924aa647f8f408e548bcb8631708cfc5b3cd94a0767eed988a90c5a659276167",
+      "selected_epoch": 76
+    },
+    {
+      "path": "checkpoints/paper_table1/unseen_compound/fold2/best.pt",
+      "bytes": 8152482,
+      "sha256": "02b27a99d036bcfaa488f96dfb9d5f26f47fdf213c39c947df07f9d535b99397",
+      "selected_epoch": 169
+    },
+    {
+      "path": "checkpoints/paper_table1/unseen_compound/fold3/best.pt",
+      "bytes": 8152482,
+      "sha256": "185c9ae36f0cc890cb0d99d085b91e4232b6b4c5ee5518c905ff3c0c554b6ea6",
+      "selected_epoch": 37
+    },
+    {
+      "path": "checkpoints/paper_table1/unseen_compound/fold4/best.pt",
+      "bytes": 8152482,
+      "sha256": "c0a770f05b55d3ec68013052e76aa91ea987b774e9a9d56ed24445263a15bc4f",
+      "selected_epoch": 116
+    },
+    {
+      "path": "checkpoints/paper_table1/unseen_both/fold0/best.pt",
+      "bytes": 8152482,
+      "sha256": "90dfce45f4a54059791ff40117770a3cce39a60da602195704f17e672c2b1191",
+      "selected_epoch": 75
+    },
+    {
+      "path": "checkpoints/paper_table1/unseen_both/fold1/best.pt",
+      "bytes": 8152482,
+      "sha256": "251acdb10ff2bdb1ade63de92a1406b50a648fc1f12dd20caf83b49f3a301442",
+      "selected_epoch": 34
+    },
+    {
+      "path": "checkpoints/paper_table1/unseen_both/fold2/best.pt",
+      "bytes": 8152482,
+      "sha256": "14fb2453313b1252b77abff94e22b9a27e052ed1a6026b45682a3ad08d0f430a",
+      "selected_epoch": 11
+    },
+    {
+      "path": "checkpoints/paper_table1/unseen_both/fold3/best.pt",
+      "bytes": 8152482,
+      "sha256": "97e1179951c2f2b11e28d07c1ad82b859c78703305cb14d9fdfafb4b3e001c86",
+      "selected_epoch": 110
+    },
+    {
+      "path": "checkpoints/paper_table1/unseen_both/fold4/best.pt",
+      "bytes": 8152482,
+      "sha256": "498bf4d1cb7ac2dd7f56ae1bffaca147e1b77252ea2c28f1474d097115f62ad0",
+      "selected_epoch": 11
+    }
+  ]
+}

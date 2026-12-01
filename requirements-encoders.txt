@@ -1,0 +1,12 @@
+# Full frozen-encoder environment: Python 3.9, CUDA 12.1 / torch 2.2.1.
+# Install PyTorch first, then this file. It includes the core evaluation stack.
+-r requirements-reproduce.txt
+-r requirements-ouroboros.txt
+
+multimolecule==0.0.8
+danling==0.3.11
+chanfig==0.0.117
+transformers==4.50.3
+huggingface-hub==0.36.0
+datasets==4.5.0
+multiprocess==0.70.18

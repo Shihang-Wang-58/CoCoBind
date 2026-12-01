@@ -66,6 +66,7 @@ def compute_interaction_metrics(
     return {
         "int_auroc": float(auroc),
         "int_aupr": float(aupr),
+        "int_bedroc20": compute_bedroc20(y_true, y_prob),
         "int_f1": float(f1),
         "int_acc": float(acc),
         "int_precision": float(precision),
@@ -78,6 +79,24 @@ def compute_interaction_metrics(
         "int_fp": int(fp),
         "int_fn": int(fn),
     }
+
+
+def compute_bedroc20(y_true: np.ndarray, y_prob: np.ndarray) -> float:
+    """RDKit BEDROC (alpha=20); tied scores retain input CSV row order.
+
+    Unlike reversing an unstable argsort, this definition is independent of
+    NumPy's quicksort implementation. Input order must match the test CSV.
+    """
+    from rdkit.ML.Scoring.Scoring import CalcBEDROC
+
+    labels = np.asarray(y_true, dtype=int)
+    scores = np.asarray(y_prob, dtype=float)
+    if labels.ndim != 1 or scores.shape != labels.shape or len(labels) == 0:
+        raise ValueError("BEDROC requires nonempty, aligned 1D labels and scores")
+    if not np.isfinite(scores).all() or not np.isin(labels, [0, 1]).all():
+        raise ValueError("BEDROC requires finite scores and binary labels")
+    order = np.argsort(-scores, kind="stable")
+    return float(CalcBEDROC(labels[order, None].tolist(), 0, 20.0))
 
 
 def compute_site_metrics(
@@ -156,7 +175,8 @@ def compute_site_metrics(
         dice = 2 * tp / (2 * tp + fp + fn) if (2 * tp + fp + fn) > 0 else 0.0
         per_sample_dice.append(dice)
         
-        sorted_indices = np.argsort(probs)[::-1]
+        # Equal scores are ordered by nucleotide position, ascending.
+        sorted_indices = np.argsort(-probs, kind="stable")
         
         for k in topk_values:
             top_k = min(k, seq_len)
@@ -257,6 +277,7 @@ def format_metrics_table(metrics: Dict[str, float], prefix: str = "") -> str:
     lines.append(f"{prefix}=== Interaction Metrics ===")
     lines.append(f"{prefix}  AUROC: {metrics.get('int_auroc', 0):.4f}")
     lines.append(f"{prefix}  AUPR:  {metrics.get('int_aupr', 0):.4f}")
+    lines.append(f"{prefix}  BEDROC20: {metrics.get('int_bedroc20', 0):.4f}")
     lines.append(f"{prefix}  F1:    {metrics.get('int_f1', 0):.4f}")
     lines.append(f"{prefix}  MCC:   {metrics.get('int_mcc', 0):.4f}")
     lines.append(f"{prefix}  Precision: {metrics.get('int_precision', 0):.4f}")

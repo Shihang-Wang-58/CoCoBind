@@ -1,0 +1,27 @@
+{
+  "model": "Ouroboros_M1c",
+  "upstream": "https://github.com/Wang-Lin-boop/Ouroboros",
+  "download_url": "https://aideepmed.com/Ouroboros/Ouroboros_M1c.zip",
+  "files": [
+    {
+      "name": "MolEncoder.pt",
+      "bytes": 84553636,
+      "sha256": "2c72a5c580ba72161b07d1a6e407872d52329728c819189fcf7a43e0b367b4af"
+    },
+    {
+      "name": "Pooling.pt",
+      "bytes": 76305556,
+      "sha256": "8e2fb40ee5245f12eab3e9db1156a86762521056bf60750cb089421aa1445002"
+    },
+    {
+      "name": "encoder_config.json",
+      "bytes": 55,
+      "sha256": "cae8eef9439d05a3c01d71e0cb93908d8594311b8bdfbb939e9ab995c2284fe7"
+    },
+    {
+      "name": "pooling_config.json",
+      "bytes": 31,
+      "sha256": "7710e91f4170adf18f9bd18dab77bb8d40df02bcefd53c1f0e89de48848baf2e"
+    }
+  ]
+}

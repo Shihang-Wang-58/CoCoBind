@@ -317,6 +317,15 @@ def main():
         config["loss"]["lambda_cons"] = args.lambda_cons
     if args.use_contrastive is not None:
         config["contrastive"]["enabled"] = args.use_contrastive
+
+    # Persist molecular CLI overrides so a later eval uses the same features.
+    mol_config = config.setdefault("mol_encoder", {})
+    for arg_name, config_key in (("mol_encoder", "type"),
+                                 ("mol_features_path", "features_path"),
+                                 ("mol_model_path", "model_path")):
+        value = getattr(args, arg_name)
+        if value is not None:
+            mol_config[config_key] = value
     
     exp_name = config.get("exp_name", "base")
     
@@ -408,7 +417,7 @@ def main():
     
     # Test
     logger.info("Evaluating on test set...")
-    ckpt = torch.load(os.path.join(output_dir, "best.pt"), map_location=device)
+    ckpt = torch.load(os.path.join(output_dir, "best.pt"), map_location=device, weights_only=True)
     model.load_state_dict(ckpt["model_state_dict"])
     
     test_metrics, test_preds = evaluate(

@@ -333,3 +333,48 @@ def create_dataloaders(
     )
     
     return train_loader, val_loader, test_loader, rna_featurizer
+
+
+def create_test_loader(
+    config: Dict,
+    split: str,
+    fold: int,
+    device: str = "cpu",
+    task: str = "interaction",
+) -> Tuple[DataLoader, RNAFMFeaturizer]:
+    """Load only the requested test table, without opening training data.
+
+    ``sites`` uses every native bs_data test row. Joining BS labels onto the
+    interaction test table would evaluate only their intersection (e.g. 5 of
+    22 site-annotated samples in Unseen Both).
+    """
+    if task not in {"interaction", "sites"}:
+        raise ValueError(f"Unknown evaluation task: {task}")
+    paths = get_data_paths(config["data"]["root"], split, fold)["test"]
+    primary = paths["bs"] if task == "sites" else paths["dti"]
+    if not Path(primary).is_file():
+        raise FileNotFoundError(f"{task} test data not found: {primary}")
+    mol_cfg = config.get("mol_encoder", {})
+    mol_featurizer = get_mol_featurizer(
+        mol_encoder=mol_cfg.get("type", "ecfp4"),
+        mol_features_path=mol_cfg.get("features_path"),
+        mol_model_path=mol_cfg.get("model_path"),
+        mol_cache_dir=mol_cfg.get("cache_dir"),
+        device=device,
+        n_bits=2048,
+    )
+    rna_featurizer = RNAFMFeaturizer(
+        cache_dir=os.path.join(config["data"]["cache_dir"], "rna_embeddings"),
+        device=device,
+    )
+    dataset = CombinedRNADTDataset(
+        primary, paths["bs"], mol_featurizer, rna_featurizer,
+        config["data"].get("max_len", 512),
+    )
+    # Encoders load lazily; keep test evaluation in one process.
+    loader = DataLoader(
+        dataset, batch_size=config["train"]["batch_size"], shuffle=False,
+        collate_fn=collate_fn, num_workers=0,
+        pin_memory=str(device).startswith("cuda"),
+    )
+    return loader, rna_featurizer

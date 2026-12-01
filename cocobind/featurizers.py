@@ -23,6 +23,24 @@ import torch
 logger = logging.getLogger(__name__)
 
 
+def validate_ouroboros_weights(model_path: str) -> None:
+    """Require pretrained encoder AND pooling weights before GeminiMol loads.
+
+    GeminiMol can initialize random modules if these files are absent.
+    That behavior is useful for pretraining, but invalid for CoCoBind features.
+    """
+    required = ("MolEncoder.pt", "Pooling.pt", "encoder_config.json", "pooling_config.json")
+    missing = [name for name in required
+               if not (Path(model_path) / name).is_file()
+               or (Path(model_path) / name).stat().st_size == 0]
+    if missing:
+        raise FileNotFoundError(
+            f"Incomplete pretrained Ouroboros model at {model_path}: missing {', '.join(missing)}. "
+            "Run python scripts/download_ouroboros.py from the repository root; "
+            "see docs/REPRODUCIBILITY.md."
+        )
+
+
 class ECFP4Featurizer:
     """Morgan fingerprint (ECFP4) molecular feature extractor."""
     
@@ -154,6 +172,7 @@ class OuroborosFeaturizer:
     def _load_model(self):
         if self._model is not None:
             return
+        validate_ouroboros_weights(self.model_path)
         if self.device.startswith("cuda") and not torch.cuda.is_available():
             raise RuntimeError(
                 "Ouroboros on-demand features require a CUDA-enabled PyTorch/DGL stack. "

@@ -14,7 +14,7 @@ import pandas as pd
 import torch
 from tqdm import tqdm
 
-from .data import create_dataloaders
+from .data import create_test_loader
 from .model import RNADTModel
 from .losses import MultiTaskLoss
 from .metrics import compute_all_metrics, format_metrics_table
@@ -49,6 +49,8 @@ def parse_args():
                         help="Save predictions to CSV")
     parser.add_argument("--save_site_preds", action="store_true",
                         help="Save binding site predictions")
+    parser.add_argument("--task", choices=["interaction", "sites"], default="interaction",
+                        help="interaction: DTI test table; sites: complete native BS test table")
     # Molecular encoder
     parser.add_argument("--mol_encoder", type=str, default=None,
                         choices=["ecfp4", "kpgt", "ouroboros"],
@@ -175,20 +177,12 @@ def main():
     mol_features_path = args.mol_features_path if args.mol_features_path else mol_encoder_cfg.get("features_path", None)
     mol_model_path = args.mol_model_path if args.mol_model_path else mol_encoder_cfg.get("model_path", None)
     mol_cache_dir = mol_encoder_cfg.get("cache_dir", None)
-    
-    train_loader, val_loader, test_loader, rna_featurizer = create_dataloaders(
-        data_root=config["data"]["root"],
-        split=args.split,
-        fold=args.fold,
-        batch_size=config["train"]["batch_size"],
-        max_len=config["data"]["max_len"],
-        cache_dir=config["data"]["cache_dir"],
-        device=str(device),
-        num_workers=config.get("num_workers", 0),
-        mol_encoder=mol_encoder_type,
-        mol_features_path=mol_features_path,
-        mol_model_path=mol_model_path,
-        mol_cache_dir=mol_cache_dir,
+    config["mol_encoder"] = {
+        "type": mol_encoder_type, "features_path": mol_features_path,
+        "model_path": mol_model_path, "cache_dir": mol_cache_dir,
+    }
+    test_loader, rna_featurizer = create_test_loader(
+        config, args.split, args.fold, device=str(device), task=args.task,
     )
     logger.info(f"Test set size: {len(test_loader.dataset)}")
     
@@ -207,7 +201,7 @@ def main():
     ).to(device)
     
     # Load checkpoint
-    ckpt = torch.load(args.checkpoint, map_location=device)
+    ckpt = torch.load(args.checkpoint, map_location=device, weights_only=True)
     if "model_state_dict" in ckpt:
         model.load_state_dict(ckpt["model_state_dict"])
         logger.info(f"Loaded checkpoint from epoch {ckpt.get('epoch', 'unknown')}")
@@ -230,6 +224,9 @@ def main():
         model, test_loader, criterion, device,
         config["eval"]["topk_recall"], config["eval"]["topk_ratio"],
     )
+    test_metrics["evaluation_task"] = args.task
+    test_metrics["n_test_rows"] = len(test_loader.dataset)
+    logger.info(f"Evaluation task: {args.task}; site samples: {test_metrics['site_n_samples']}")
     
     # Print results
     print("\n" + "=" * 60)
@@ -245,6 +242,9 @@ def main():
     # Save predictions
     if args.save_preds:
         preds_df = pd.DataFrame({
+            "row_index": np.arange(len(test_loader.dataset)),
+            "sequence": test_loader.dataset.dti_df["sequence"].tolist(),
+            "smiles": test_loader.dataset.dti_df["smiles"].tolist(),
             "y_true": test_preds["y_true"],
             "y_prob": test_preds["y_prob"],
         })

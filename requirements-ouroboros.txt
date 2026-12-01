@@ -1,9 +1,8 @@
 # Optional dependencies for precomputing Ouroboros molecular features.
-# Install after requirements.txt in the same Python 3.9 environment.
+# Included by requirements-encoders.txt for the complete Python 3.9 environment.
 #
 # CUDA 12.1 / PyTorch 2.2.1 stack used by the bundled Ouroboros code:
-#   pip install -r requirements.txt
-#   pip install -r requirements-ouroboros.txt
+#   pip install -r requirements-encoders.txt
 
 --extra-index-url https://download.pytorch.org/whl/cu121
 --find-links https://data.dgl.ai/wheels/torch-2.2/cu121/repo.html
@@ -12,13 +11,13 @@ torch==2.2.1
 torchvision==0.17.1
 torchaudio==2.2.1
 
-dgl
-dglgo
-dgllife
+dgl==2.4.0+cu121
+dglgo==0.0.2
+dgllife==0.3.2
 
 matplotlib>=3.7,<4
 seaborn>=0.13,<0.14
-dill==0.3.9
-pyarrow==19.0.0
+dill==0.4.0
+pyarrow==21.0.0
 selfies==2.2.0
 oddt==0.7

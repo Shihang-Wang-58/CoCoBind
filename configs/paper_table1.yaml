@@ -1,0 +1,48 @@
+# Effective configuration of the published Table 1 CoCoBind models.
+# Run commands from the repository root. Frozen encoders are not fine-tuned.
+exp_name: base
+seed: 42
+device: cuda
+num_workers: 0
+data:
+  root: ./data
+  max_len: 512
+  cache_dir: ./cache
+mol_encoder:
+  type: ouroboros
+  features_path: ./cache/mol_features/ouroboros_features.pkl
+model:
+  d_model: 128
+  n_mol_tokens: 7
+  n_heads: 8
+  dropout: 0.05
+  use_cross_attn: true
+train:
+  epochs: 300
+  batch_size: 16
+  lr: 0.0007
+  weight_decay: 0.000015
+  grad_clip: 1.0
+  patience: 50
+  optimizer: adamw
+  scheduler: cosine_warmup
+  warmup_epochs: 20
+  min_lr: 0.000001
+  use_ema: false
+loss:
+  lambda_site: 0.85
+  lambda_cons: 0.10
+  lambda_ctr: 0.05
+  cons_aggregation: noisy_or
+  site_only_positive: true
+contrastive:
+  enabled: true
+  # InfoNCE uses the implementation default temperature of 0.07.
+eval:
+  topk_recall: [5, 10, 20]
+  topk_ratio: 0.05
+  best_metric: int_auroc
+output:
+  dir: ./outputs
+  save_every: 0
+  save_preds: true

@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "split": "unseen_both",
+  "checkpoint_role": "Original published Table 1 CoCoBind checkpoints (lambda_cons=0.10)",
+  "selection": "Best validation interaction AUROC within each fold; fixed test set, never used for model selection",
+  "source_public_commit": "6571aa7ab279c7ff7323338f82764f1a5d44cd47",
+  "n_interaction_test_rows": 195,
+  "n_positive": 97,
+  "n_negative": 98,
+  "n_native_site_test_rows": 22,
+  "n_test_rna_features": 169,
+  "n_test_molecular_features": 66,
+  "feature_role": "Original frozen RNA-FM and Ouroboros M1c features shared with the complete Table 1 benchmark",
+  "rna_dim": 640,
+  "mol_dim": 2048,
+  "probability_absolute_tolerance": 2e-05,
+  "fold_metric_absolute_tolerance": 0.0002,
+  "bedroc_alpha": 20,
+  "tie_rule": "Score descending, original test CSV row index ascending",
+  "sample_standard_deviation_ddof": 1,
+  "paper_five_fold_summary": {
+    "AUROC": "0.5940 ± 0.0350",
+    "AUPRC": "0.5976 ± 0.0717",
+    "BEDROC20": "0.6442 ± 0.2114"
+  },
+  "files": [
+    {
+      "path": "checkpoints/paper_table1/unseen_both/fold0/best.pt",
+      "bytes": 8152482,
+      "sha256": "90dfce45f4a54059791ff40117770a3cce39a60da602195704f17e672c2b1191"
+    },
+    {
+      "path": "checkpoints/paper_table1/unseen_both/fold1/best.pt",
+      "bytes": 8152482,
+      "sha256": "251acdb10ff2bdb1ade63de92a1406b50a648fc1f12dd20caf83b49f3a301442"
+    },
+    {
+      "path": "checkpoints/paper_table1/unseen_both/fold2/best.pt",
+      "bytes": 8152482,
+      "sha256": "14fb2453313b1252b77abff94e22b9a27e052ed1a6026b45682a3ad08d0f430a"
+    },
+    {
+      "path": "checkpoints/paper_table1/unseen_both/fold3/best.pt",
+      "bytes": 8152482,
+      "sha256": "97e1179951c2f2b11e28d07c1ad82b859c78703305cb14d9fdfafb4b3e001c86"
+    },
+    {
+      "path": "checkpoints/paper_table1/unseen_both/fold4/best.pt",
+      "bytes": 8152482,
+      "sha256": "498bf4d1cb7ac2dd7f56ae1bffaca147e1b77252ea2c28f1474d097115f62ad0"
+    },
+    {
+      "path": "configs/paper_table1.yaml",
+      "bytes": 1000,
+      "sha256": "9be1c76ee881d29d0796a4a983de9e1ed217eecf7d3e0619a5864062f8b9a4ce"
+    },
+    {
+      "path": "examples/unseen_both/reference/fold0_predictions.csv",
+      "bytes": 24963,
+      "sha256": "005af0383ec4c2c7db18a1943a9f3760e26d84f737460e3fa93a195b94b5d94f"
+    },
+    {
+      "path": "examples/unseen_both/reference/fold1_predictions.csv",
+      "bytes": 24789,
+      "sha256": "8983e2c76fd22b7148fe7bc72e00f2a3bf87a4d4a12f7c5556db64ff51ef62ab"
+    },
+    {
+      "path": "examples/unseen_both/reference/fold2_predictions.csv",
+      "bytes": 24552,
+      "sha256": "27d3895b2ea23425cd4c9eda783ce0b4ba4016cafa235ef439f1c5aeb0a17b37"
+    },
+    {
+      "path": "examples/unseen_both/reference/fold3_predictions.csv",
+      "bytes": 24957,
+      "sha256": "7c381ef75dd1615964b8f4ae2ef44b9ec28cd9b028c2428ee27ba50add8ae0fa"
+    },
+    {
+      "path": "examples/unseen_both/reference/fold4_predictions.csv",
+      "bytes": 24554,
+      "sha256": "c636c606ba236dab25f3a7aa4bc80533d9293dcd1e01029a74130787bb09bd42"
+    },
+    {
+      "path": "examples/unseen_both/reference/fold_metrics.csv",
+      "bytes": 415,
+      "sha256": "dccb27d42b405e68e0e33df0ee4f59958150142fbcf3e1191db024e28aae3e3c"
+    },
+    {
+      "path": "data/unseen_both/dti_data/test_fold/raw/interactions.csv",
+      "bytes": 27109,
+      "sha256": "65fa1a3c7a7b7fa7873724dfeb63209ebf1c94f055c2e45106e39f026660bbfa"
+    },
+    {
+      "path": "data/unseen_both/bs_data/test_fold/raw/interactions.csv",
+      "bytes": 6036,
+      "sha256": "c65b78ec0cc755222b4a9bd8d91b96ebb06d3a1ab441c978ed6b7e49c1f480b3"
+    }
+  ],
+  "checkpoint_root": "checkpoints/paper_table1",
+  "config": "configs/paper_table1.yaml",
+  "feature_bundle": "resources/benchmark_features"
+}

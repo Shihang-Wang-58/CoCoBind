@@ -10,7 +10,7 @@ num_workers: 0
 data:
   root: "./data"  # Path to data directory containing unseen_*/
   max_len: 512
-  cache_dir: "./cache/rna_embeddings"
+  cache_dir: "./cache"  # RNA files are stored in <cache_dir>/rna_embeddings/
 
 # Molecular encoder
 mol_encoder:

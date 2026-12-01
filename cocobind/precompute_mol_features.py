@@ -8,8 +8,8 @@
 Usage:
     # Ouroboros (推荐，更简洁)
     python -m cocobind.precompute_mol_features --model ouroboros \
-        --model_path /home/wangshihang/software/Ouroboros/models/Ouroboros_M1c \
-        --data_root /home/wangshihang/project/RNA_CRIBS/DeepRNA-DTI/Dataset \
+        --model_path ./Ouroboros/models/Ouroboros_M1c \
+        --data_root ./data \
         --output cache/ouroboros/unseen_pair_fold0_ouroboros.pkl \
         --csv_files examples/NPSL2.csv examples/MCE.csv
 
@@ -132,6 +132,8 @@ def extract_ouroboros_features(
     device: str = "cuda"
 ) -> Dict[str, np.ndarray]:
     """使用 Ouroboros 提取分子特征"""
+    from .featurizers import validate_ouroboros_weights
+    validate_ouroboros_weights(model_path)
     # 动态导入 Ouroboros
     ouroboros_dir = Path(model_path).parent.parent
     if str(ouroboros_dir) not in sys.path:
@@ -343,7 +345,7 @@ def main():
         logger.info(f"Added {len(extra)} SMILES from extra CSVs (total {len(all_smiles)}, +{len(all_smiles)-before})")
 
     # 过滤无效 SMILES，避免下游 Ouroboros 报错
-    all_smiles = list(all_smiles)
+    all_smiles = sorted(all_smiles)
     valid_smiles, invalid_smiles = filter_valid_smiles(all_smiles)
     if invalid_smiles:
         logger.warning(f"Filtered out {len(invalid_smiles)} invalid SMILES before feature extraction")
